@@ -1,4 +1,5 @@
-## STOCKIT Backend Wiki
+# STOCKIT Backend Wiki
+
 STOCKIT Backend Wiki는 프로젝트의 주요 설계 의도, 시스템 구조, 데이터 모델, 개발 규칙, 테스트, 배포 전략을 정리하는 문서 공간입니다. README가 프로젝트 소개와 실행 진입점을 담당한다면, Wiki는 프로젝트를 이해하고 유지보수하기 위한 상세 문서를 담당합니다.
 
 ## Wiki 목차
@@ -12,6 +13,7 @@ STOCKIT Backend Wiki는 프로젝트의 주요 설계 의도, 시스템 구조, 
 | 5 | [코딩 컨벤션](코딩-컨벤션) | 패키지 구조, 계층별 책임, API 응답 형식, 예외 처리, 네이밍 규칙을 정리합니다. |
 | 6 | [기능 테스트](기능-테스트) | 주요 기능별 테스트 시나리오, API 검증 결과, 회귀 테스트 체크리스트를 정리합니다. |
 | 7 | [무중단 배포](무중단-배포) | Jenkins, Docker, Kubernetes 기반 Blue-Green 배포 전략과 롤백 절차를 정리합니다. |
+| 8 | [Elasticsearch 도입](Elasticsearch-도입) | 순환재고 거래처 검색/추천 성능 개선을 위해 Elasticsearch를 도입한 배경, 구조, 테스트 결과를 정리합니다. |
 
 ## 1. 프로젝트 개요
 
@@ -98,3 +100,14 @@ STOCKIT Backend Wiki는 프로젝트의 주요 설계 의도, 시스템 구조, 
 - 배포 실패 시 롤백 절차
 - 운영 체크리스트
 
+## 8. Elasticsearch 도입
+
+이 페이지에서는 순환재고 거래처 검색과 추천 기능의 성능 문제를 해결하기 위해 Elasticsearch를 도입한 과정을 정리합니다.
+
+- AS-IS 구조와 병목
+- Elasticsearch 도입 목표
+- 목록 검색 전환 구조
+- kNN 기반 추천 후보 검색 구조
+- RDB와 Elasticsearch 동기화 방식
+- 장애 시 fallback 전략
+- AS-IS/TO-BE 부하 테스트 결과
